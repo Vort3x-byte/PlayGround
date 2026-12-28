@@ -1,3 +1,0 @@
-const http=require('http'),fs=require('fs'),path=require('path');
-const root=process.cwd();
-http.createServer((req,res)=>{let p=req.url==='/'?'index.html':req.url.slice(1).split('?')[0];p=path.normalize(p).replace(/^\.\.(\/|\\|$)/,'');const f=path.join(root,p);fs.readFile(f,(e,d)=>{if(e){res.statusCode=404;return res.end('Not found')}const ext=path.extname(f);res.setHeader('Content-Type',{'.html':'text/html','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg'}[ext]||'application/octet-stream');res.end(d)})}).listen(3002,'0.0.0.0',()=>console.log('http://localhost:3002'));
